@@ -1,0 +1,143 @@
+/* Bora Scooter — generated from tokens.json */
+:root, [data-theme="light"] {
+  --marinho-900: #082447; /* Fundo escuro da marca (posts de promoção, stories, vídeo). Branco, `ceu-300` e `solar-400` leem sobre ele. */
+  --marinho-700: #0b2d6b; /* Azul-marinho do contorno do logo. Títulos e texto forte sobre `gelo-50`, `branco` e `azul-100`. */
+  --azul-600: #0060c7; /* Azul Bora escuro: hover/pressionado do botão primário; texto de link e realce sobre fundos claros. */
+  --azul-500: #0171dd; /* Azul Bora — a cor da marca. Fundo de botões primários, faixas e artes de anúncio. Texto branco sobre ele (4.8:1). */
+  --ceu-300: #4dc1ec; /* Azul-céu — a cor da scooter do logo. Realce de palavras e preço sobre `marinho-900` (7.5:1); rastro e detalhes. Nunca texto sobre fundo claro ou sobre `azul-500`. */
+  --azul-100: #e3effd; /* Tinta clara: fundo de selos, chips de ficha técnica e seções alternadas do site. */
+  --gelo-50: #f4f8fe; /* Fundo de página do site no tema claro. */
+  --branco: #ffffff; /* Cards, texto sobre `azul-500` e `marinho-900`. */
+  --solar-400: #ffc233; /* Amarelo-sol: SÓ para selos de oferta, % de desconto e 'novo'. No máximo 1 elemento por peça. Texto `marinho-900` sobre ele. */
+  --whatsapp-500: #25d366; /* Verde do WhatsApp: exclusivo de botões/faixas de WhatsApp. Texto e ícone `marinho-900` sobre ele (7.8:1). */
+  --surface: var(--gelo-50); /* Fundo de página. `ink`, `ink-muted` e `realce` leem sobre ele. */
+  --surface-raised: var(--branco); /* Cards, modais, cabeçalho. `ink`, `ink-muted` e `realce` leem sobre ele. */
+  --surface-tint: var(--azul-100); /* Chips, selos neutros, faixas de seção. `ink` lê sobre ele. */
+  --surface-brand: var(--azul-500); /* Fundo de marca (botão primário, faixa, arte azul). Use `on-brand` em cima. */
+  --on-brand: var(--branco); /* Texto e ícones sobre `surface-brand` e `marinho-900`. */
+  --ink: var(--marinho-700); /* Texto principal e títulos sobre `surface`, `surface-raised` e `surface-tint`. */
+  --ink-muted: #4a5f86; /* Texto secundário, legendas, preço 'de' riscado — sobre `surface` e `surface-raised`. */
+  --realce: var(--azul-600); /* Palavra de destaque, links, preço 'por' — sobre `surface` e `surface-raised`. */
+  --line: #d3e1f5; /* Divisórias e bordas decorativas de cards (não carregam significado). */
+  --line-strong: #7d93b8; /* Borda de campos de formulário e controles (3:1 sobre `surface-raised`). */
+  --focus: var(--azul-600); /* Anel de foco 3px sólido, em todo controle interativo. */
+  --on-solar: var(--marinho-900); /* Texto sobre `solar-400`. */
+  --sucesso: #1a7f3c; /* Confirmação (pedido enviado, em estoque) — sempre com ícone de check e palavra. */
+  --erro: #c9342b; /* Erro de formulário e esgotado — sempre com ícone e palavra. */
+  --shadow-card: 0 6px 20px rgba(11,45,107,0.10); /* Cards de produto e cabeçalho fixo. */
+  --shadow-pop: 0 10px 30px rgba(1,113,221,0.35); /* Brilho azul do botão primário em hover e da faixa principal em arte. 1 por tela. */
+}
+[data-theme="dark"] {
+  --surface: var(--marinho-900);
+  --surface-raised: #0e2f5c;
+  --surface-tint: #143a70;
+  --surface-brand: var(--azul-500);
+  --on-brand: var(--branco);
+  --ink: var(--branco);
+  --ink-muted: #a8c1e4;
+  --realce: var(--ceu-300);
+  --line: #24497f;
+  --line-strong: #6f8fbf;
+  --focus: var(--ceu-300);
+  --on-solar: var(--marinho-900);
+  --sucesso: #5fd38d;
+  --erro: #ff8a7a;
+  --shadow-card: 0 6px 20px rgba(0,0,0,0.35);
+  --shadow-pop: 0 10px 34px rgba(1,113,221,0.55);
+}
+:root {
+  --space-1: 4px; /* Ícone ↔ texto colado. */
+  --space-2: 8px; /* Gap entre chips e dentro de selos. */
+  --space-3: 12px; /* Padding vertical de botão; gap de lista. */
+  --space-4: 16px; /* Padding de card mobile; margem lateral mínima no site. */
+  --space-6: 24px; /* Padding de card; gap de grid. */
+  --space-8: 32px; /* Entre blocos dentro de uma seção. */
+  --space-12: 48px; /* Entre seções no mobile; margem de segurança em arte 1080px. */
+  --space-16: 64px; /* Entre seções no desktop; margem de segurança em vídeo 1080×1920. */
+  --radius-sm: 8px; /* Chips de ficha técnica, campos pequenos. */
+  --radius-md: 16px; /* Campos de formulário, cards pequenos, imagens. */
+  --radius-lg: 28px; /* Cards de produto, faixas de arte, modais. */
+  --radius-pill: 999px; /* Botões, selos e barras-título — a forma-assinatura da marca. */
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-text: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --text-display-xl: 800 64px/1 var(--font-display); /* Manchete de arte e hero do site. Caixa alta, 1 a 3 palavras. */
+  --text-display-lg: 800 44px/1.05 var(--font-display); /* Título de post, capa de vídeo, hero mobile. */
+  --text-preco: 800 52px/1 var(--font-display); /* Valor 'por' do preço, com o 'R$' menor ao lado. */
+  --text-headline: 700 30px/1.15 var(--font-display); /* Título de seção do site e de carrossel. */
+  --text-title: 700 20px/1.25 var(--font-display); /* Nome do modelo em card, título de card. */
+  --text-body-lg: 500 18px/28px var(--font-text); /* Introdução de seção, legenda em arte. */
+  --text-body: 500 16px/24px var(--font-text); /* Texto corrido do site e descrições. */
+  --text-label: 700 15px/20px var(--font-text); /* Botões, chips, itens de lista. */
+  --text-overline: 800 12px/16px var(--font-text); /* Selos e sobretítulos, sempre em CAIXA ALTA. */
+  --text-caption: 500 13px/18px var(--font-text); /* Notas legais, condições de oferta, legendas. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.preco {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.caption {
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

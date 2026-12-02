@@ -1,0 +1,99 @@
+/* Bora Scooter — componentes (HTML + CSS puro). Carregar depois de tokens.css. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Figtree:wght@400..900&display=swap");
+
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 500; -webkit-font-smoothing: antialiased; }
+.bs-caps { text-transform: uppercase; }
+.bs-realce { color: var(--realce); }
+.bs-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Botão */
+.bs-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: 2px solid transparent; font-family: var(--font-text); font-size: 16px; line-height: 20px; font-weight: 800; text-decoration: none; cursor: pointer; transition: background .15s, box-shadow .15s, transform .15s; }
+.bs-btn i { font-size: 20px; }
+.bs-btn:active { transform: translateY(1px); }
+.bs-btn-primario { background: var(--azul-500); color: var(--on-brand); }
+.bs-btn-primario:hover { background: var(--azul-600); box-shadow: var(--shadow-pop); }
+.bs-btn-secundario { background: transparent; color: var(--realce); border-color: currentColor; }
+.bs-btn-secundario:hover { background: var(--surface-tint); }
+.bs-btn-whatsapp { background: var(--whatsapp-500); color: var(--marinho-900); }
+.bs-btn-whatsapp:hover { filter: brightness(1.05); box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+.bs-btn-sm { min-height: 36px; padding: var(--space-2) var(--space-4); font-size: 14px; }
+.bs-btn-lg { min-height: 56px; padding: var(--space-4) var(--space-8); font-size: 18px; }
+.bs-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* Selo */
+.bs-selo { display: inline-flex; align-items: center; gap: var(--space-1); padding: 4px var(--space-3); border-radius: var(--radius-pill); font-family: var(--font-text); font-size: 12px; line-height: 16px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; background: var(--surface-tint); color: var(--ink); }
+.bs-selo-marca { background: var(--azul-500); color: var(--on-brand); }
+.bs-selo-oferta { background: var(--solar-400); color: var(--on-solar); }
+.bs-selo-escuro { background: var(--marinho-900); color: var(--branco); }
+.bs-selo-sucesso { background: transparent; color: var(--sucesso); box-shadow: inset 0 0 0 2px currentColor; }
+
+/* Preço */
+.bs-preco { display: inline-flex; flex-direction: column; gap: 2px; font-family: var(--font-display); color: var(--ink); }
+.bs-preco-de { font-family: var(--font-text); font-size: 18px; line-height: 22px; font-weight: 800; color: var(--ink-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+.bs-preco-por { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--realce); }
+.bs-preco-moeda { display: inline-flex; flex-direction: column; font-size: 14px; line-height: 16px; font-weight: 700; }
+.bs-preco-valor { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.bs-preco-cond { font-family: var(--font-text); font-size: 14px; line-height: 18px; font-weight: 700; color: var(--ink-muted); }
+.bs-preco-sm .bs-preco-valor { font-size: 30px; }
+.bs-preco-sm .bs-preco-de { font-size: 14px; line-height: 18px; }
+
+/* Card de produto */
+.bs-card { display: flex; flex-direction: column; width: 300px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+.bs-card-foto { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: end center; background: radial-gradient(120% 80% at 50% 100%, var(--azul-500) 0%, var(--marinho-900) 70%); }
+.bs-card-foto img { max-width: 86%; max-height: 92%; object-fit: contain; }
+.bs-card-foto .bs-selo { position: absolute; top: var(--space-3); left: var(--space-3); }
+.bs-card-vazio { align-self: center; justify-self: center; place-self: center; font-size: 13px; font-weight: 700; color: var(--ceu-300); text-align: center; padding: var(--space-4); }
+.bs-card-corpo { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-6) var(--space-6); }
+.bs-card-marca { font-size: 12px; line-height: 16px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.bs-card-nome { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+.bs-ficha { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.bs-ficha li { display: inline-flex; align-items: center; gap: 4px; padding: 4px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-tint); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 700; }
+.bs-ficha i { color: var(--realce); font-size: 15px; }
+
+/* Manchete empilhada (SUPER PROMO) */
+.bs-manchete { display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--font-display); text-transform: uppercase; }
+.bs-manchete-sobre { display: flex; align-items: center; gap: var(--space-2); font-size: 18px; line-height: 1; font-weight: 700; letter-spacing: .4em; color: var(--ink); margin-bottom: var(--space-2); }
+.bs-manchete-sobre i { color: var(--realce); font-size: 20px; }
+.bs-manchete-linha { font-size: 64px; line-height: 1; font-weight: 800; color: var(--realce); letter-spacing: -.02em; }
+.bs-manchete-vazada { color: var(--bs-fundo, var(--surface)); -webkit-text-stroke: 4px var(--realce); paint-order: stroke fill; }
+
+/* Faixa (barra-título em pílula) */
+.bs-faixa { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-8); border-radius: var(--radius-pill); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1.1; letter-spacing: -.01em; }
+.bs-faixa-clara { background: var(--branco); color: var(--marinho-700); box-shadow: var(--shadow-card); }
+.bs-faixa-marca { background: var(--azul-500); color: var(--on-brand); box-shadow: var(--shadow-pop); }
+.bs-faixa-escura { background: var(--marinho-900); color: var(--branco); border: 2px solid var(--ceu-300); }
+.bs-faixa-sm { font-size: 15px; font-weight: 700; padding: var(--space-2) var(--space-6); }
+
+/* Checklist */
+.bs-check { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.bs-check li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.bs-check li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--azul-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.bs-check-titulo { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2); border-radius: var(--radius-pill); background: var(--marinho-700); color: var(--branco); font-family: var(--font-display); font-size: 16px; line-height: 1; font-weight: 700; }
+.bs-check-titulo i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--branco); color: var(--marinho-700); font-size: 18px; }
+
+/* Faixa WhatsApp (CTA de rodapé de arte) */
+.bs-zap { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-8) var(--space-4) var(--space-4); border-radius: var(--radius-pill); background: var(--marinho-900); color: var(--branco); border: 2px solid var(--azul-500); }
+.bs-zap-icone { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--whatsapp-500); color: var(--marinho-900); font-size: 36px; }
+.bs-zap-texto { display: flex; flex-direction: column; gap: 4px; }
+.bs-zap-chamada { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--azul-100); }
+.bs-zap-numero { font-family: var(--font-display); font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+
+/* Legenda de vídeo (lower third) — sempre sobre imagem, cores fixas */
+.bs-legenda { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; font-family: var(--font-display); }
+.bs-legenda-nome { padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill) var(--radius-pill) var(--radius-pill) 0; background: var(--azul-500); color: var(--branco); font-size: 24px; line-height: 1.15; font-weight: 800; text-transform: uppercase; }
+.bs-legenda-info { margin-left: var(--space-4); padding: 6px var(--space-4); border-radius: 0 0 var(--radius-md) var(--radius-md); background: var(--branco); color: var(--marinho-700); font-family: var(--font-text); font-size: 16px; line-height: 20px; font-weight: 800; }
+
+/* Rastro — o grafismo da marca: três pílulas em degradê de comprimento, o "vruum" atrás das coisas */
+.bs-rastro { display: inline-flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+.bs-rastro span { display: block; height: 10px; border-radius: var(--radius-pill); background: var(--ceu-300); }
+.bs-rastro span:nth-child(1) { width: 72px; }
+.bs-rastro span:nth-child(2) { width: 112px; background: var(--azul-500); }
+.bs-rastro span:nth-child(3) { width: 48px; }
+.bs-rastro-lg span { height: 18px; }
+.bs-rastro-lg span:nth-child(1) { width: 140px; } .bs-rastro-lg span:nth-child(2) { width: 220px; } .bs-rastro-lg span:nth-child(3) { width: 96px; }
+.bs-rastro-claro span { background: var(--branco); } .bs-rastro-claro span:nth-child(2) { background: var(--ceu-300); }
+
+/* Logo */
+.bs-logo { display: block; height: auto; }
+[data-theme="dark"] .bs-selo-escuro { background: var(--branco); color: var(--marinho-900); }
