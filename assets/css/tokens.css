@@ -62,7 +62,7 @@
   --radius-md: 16px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-display: "Montserrat", "Arial Black", system-ui, sans-serif;
   --font-text: "Figtree", "Segoe UI", system-ui, sans-serif;
 }
 .display-xl { font-family: var(--font-display); font-size: 64px; line-height: 1.0; font-weight: 800; letter-spacing: -0.02em; }
