@@ -5,11 +5,11 @@ Desde 24/12/2026 os cards da vitrine de `index.html` (o miolo entre `<!-- vitrin
 ## Como funciona
 
 1. Alguém muda um produto no CRM (preço, foto, descrição, estoque, "Mostrar no site").
-2. O CRM manda o webhook `product.*` para o n8n (`/webhook/bora-catalogo`, fluxo "BORA · CRM → site").
-3. O n8n dispara a Action **Vitrine do catálogo** (`.github/workflows/vitrine.yml`) por `repository_dispatch`.
+2. A Action **Vitrine do catálogo** (`.github/workflows/vitrine.yml`) roda a cada **10 minutos** e confere o catálogo. (O Piloto 1.33 ainda não emite webhook de produto: `product.*` existe só na auditoria, não em `WEBHOOK_EVENTS`. Quando o Tom acrescentar esses eventos ao Piloto, basta criar o webhook em Configurações › Webhooks apontando para `https://n8n-n8n.mchvfo.easypanel.host/webhook/bora-catalogo`; o fluxo n8n "BORA · CRM → site" já está publicado e dispara a Action por `repository_dispatch`, com um token do GitHub na credencial dele.)
+3. Em cada rodada a Action lê o catálogo e compara com o que está no site.
 4. A Action roda `node scripts/vitrine/gerar.mjs`: lê `GET /api/v1/catalog` com a chave `catalog:read`, monta um card por produto publicado, baixa a foto e gera `<slug>-card.webp` (720×900) e `<slug>.webp` (1122×1402), troca o miolo da vitrine e apaga fotos que ficaram sem uso.
 5. Se algo mudou, faz commit e push na `main`; o GitHub Pages publica em 1 a 2 minutos.
-6. A Action também roda sozinha a cada 30 minutos (cobre webhook perdido) e pode ser disparada à mão em Actions › Vitrine do catálogo › Run workflow.
+6. Para forçar uma rodada agora: Actions › Vitrine do catálogo › Run workflow (ou `gh workflow run vitrine.yml`).
 
 ## Regras que o gerador aplica (do template do designer)
 
