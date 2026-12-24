@@ -1,0 +1,12 @@
+{
+  "name": "borascooterrj-site",
+  "private": true,
+  "description": "Site estático da Bora Scooter. A vitrine é gerada do catálogo do CRM por scripts/vitrine/gerar.mjs.",
+  "type": "module",
+  "scripts": {
+    "vitrine": "node scripts/vitrine/gerar.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

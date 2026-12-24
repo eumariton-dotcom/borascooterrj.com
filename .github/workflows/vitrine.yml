@@ -1,0 +1,44 @@
+name: Vitrine do catálogo
+
+# Regenera a vitrine (cards + fotos) a partir do catálogo do CRM da Bora.
+# Dispara: pelo n8n quando um produto muda no CRM (repository_dispatch), à mão (workflow_dispatch)
+# e a cada 30 minutos (resincronização, cobre webhook perdido). Só faz commit se algo mudou.
+
+on:
+  repository_dispatch:
+    types: [catalogo]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+concurrency:
+  group: vitrine
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Gerar vitrine
+        env:
+          CATALOG_URL: https://crm.borascooterrj.com/api/v1/catalog
+          CATALOG_API_KEY: ${{ secrets.CATALOG_API_KEY }}
+          WHATSAPP: ${{ vars.WHATSAPP || '5521994129248' }}
+        run: node scripts/vitrine/gerar.mjs
+      - name: Publicar se mudou
+        run: |
+          git add -A index.html assets/img/modelos
+          if git diff --cached --quiet; then echo "Nada mudou na vitrine."; exit 0; fi
+          git config user.name "Vitrine do catálogo"
+          git config user.email "vitrine@borascooterrj.com"
+          git commit -m "Vitrine: atualizada pelo catálogo em $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+          git push
