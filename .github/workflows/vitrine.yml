@@ -1,6 +1,6 @@
 name: Vitrine do catálogo
 
-# Regenera a vitrine (cards + fotos) a partir do catálogo do CRM da Bora.
+# Regenera a vitrine da página inicial e a página de catálogo com filtros (motos.html), com as fotos, a partir do catálogo do CRM da Bora.
 # Dispara: a cada 10 minutos (o CRM ainda não emite webhook de produto; quando emitir, o n8n dispara
 # o repository_dispatch e a rodada vira instantânea), à mão (workflow_dispatch). Só faz commit se algo mudou.
 
@@ -36,7 +36,7 @@ jobs:
         run: node scripts/vitrine/gerar.mjs
       - name: Publicar se mudou
         run: |
-          git add -A index.html assets/img/modelos
+          git add -A index.html motos.html assets/img/modelos
           if git diff --cached --quiet; then echo "Nada mudou na vitrine."; exit 0; fi
           git config user.name "Vitrine do catálogo"
           git config user.email "vitrine@borascooterrj.com"
