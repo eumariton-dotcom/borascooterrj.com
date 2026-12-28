@@ -1,15 +1,16 @@
 name: Vitrine do catálogo
 
 # Regenera a vitrine da página inicial e a página de catálogo com filtros (motos.html), com as fotos, a partir do catálogo do CRM da Bora.
-# Dispara: a cada 10 minutos (o CRM ainda não emite webhook de produto; quando emitir, o n8n dispara
-# o repository_dispatch e a rodada vira instantânea), à mão (workflow_dispatch). Só faz commit se algo mudou.
+# Dispara: por repository_dispatch (o fluxo n8n "BORA · CRM → site" chama a cada 10 minutos; quando o CRM emitir
+# webhook de produto, chama na hora), à mão (workflow_dispatch) e por agendamento de reserva (o GitHub atrasa o cron
+# em horas, por isso o relógio de verdade fica no n8n). Só faz commit se algo mudou.
 
 on:
   repository_dispatch:
     types: [catalogo]
   workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "23 */3 * * *"   # reserva: a cada 3 h, caso o n8n pare
 
 concurrency:
   group: vitrine

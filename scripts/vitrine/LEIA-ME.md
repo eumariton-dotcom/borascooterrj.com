@@ -5,7 +5,7 @@ Desde 24/12/2026 os cards da vitrine de `index.html` (o miolo entre `<!-- vitrin
 ## Como funciona
 
 1. Alguém muda um produto no CRM (preço, foto, descrição, estoque, "Mostrar no site").
-2. A Action **Vitrine do catálogo** (`.github/workflows/vitrine.yml`) está agendada a cada 10 minutos, mas o GitHub atrasa agendamentos de repositório pequeno: na prática, medido em 26 a 28/12/2026, ela rodou a cada **3 a 7 horas**. Rodada à mão (passo 6) ou disparada por `repository_dispatch` sai em 1 minuto; é por isso que o gatilho pelo n8n importa. (O Piloto 1.33 ainda não emite webhook de produto: `product.*` existe só na auditoria, não em `WEBHOOK_EVENTS`. Quando o Tom acrescentar esses eventos ao Piloto, basta criar o webhook em Configurações › Webhooks apontando para `https://n8n-n8n.mchvfo.easypanel.host/webhook/bora-catalogo`; o fluxo n8n "BORA · CRM → site" já está publicado e dispara a Action por `repository_dispatch`, com um token do GitHub na credencial dele.)
+2. O fluxo n8n **"BORA · CRM → site (gatilho da vitrine)"** (`KqeJKJbTpy6BWKIb`) chama a Action **Vitrine do catálogo** (`.github/workflows/vitrine.yml`) por `repository_dispatch` **a cada 10 minutos** (relógio ligado em 28/12/2026) e, quando o CRM passar a emitir webhook de produto, na hora. A Action sai em cerca de 1 minuto. O agendamento da própria Action ficou só de reserva (a cada 3 h), porque o GitHub atrasa cron em horas: medido de 26 a 28/12/2026, rodava a cada 3 a 7 h. (O Piloto 1.33 ainda não emite webhook de produto: `product.*` existe só na auditoria, não em `WEBHOOK_EVENTS`. Quando o Tom acrescentar esses eventos ao Piloto, basta criar o webhook em Configurações › Webhooks apontando para `https://n8n-n8n.mchvfo.easypanel.host/webhook/bora-catalogo`; o fluxo n8n "BORA · CRM → site" já está publicado e dispara a Action por `repository_dispatch`, com um token do GitHub na credencial dele.)
 3. Em cada rodada a Action lê o catálogo e compara com o que está no site.
 4. A Action roda `node scripts/vitrine/gerar.mjs`: lê `GET /api/v1/catalog` com a chave `catalog:read`, monta um card por produto publicado, baixa a foto e gera `<slug>-card.webp` (720×900) e `<slug>.webp` (1122×1402), troca o miolo da vitrine, escreve `motos.html` e apaga fotos que ficaram sem uso.
 5. Se algo mudou, faz commit e push na `main`; o GitHub Pages publica em 1 a 2 minutos.
@@ -32,7 +32,7 @@ Desde 24/12/2026 os cards da vitrine de `index.html` (o miolo entre `<!-- vitrin
 ## Segredos e onde ficam
 
 - `CATALOG_API_KEY`: chave de API do CRM com escopo `catalog:read`, guardada como **secret** do repositório no GitHub (nunca no código).
-- Token do GitHub para o n8n disparar a Action: credencial no cofre do n8n, fine-grained, só este repositório, Contents: read/write.
+- Token do GitHub para o n8n disparar a Action: credencial **"GitHub · borascooterrj.com (vitrine)"** no cofre do n8n (criada em 28/12/2026), token fine-grained "n8n · vitrine borascooterrj.com", só este repositório, Contents: read/write, sem expiração. Para revogar: GitHub › Settings › Developer settings › Fine-grained tokens.
 
 ## Rodar à mão no computador
 
@@ -48,6 +48,6 @@ Depois: `git add -A; git commit; git push` (com OK do Tom). Ao terminar, mover `
 
 ## Como desligar
 
-Desativar o fluxo no n8n e desabilitar a Action (Actions › Vitrine do catálogo › Disable workflow). O site fica na última versão publicada. Para reverter um commit da vitrine: `git revert <sha>` e push.
+Desativar o fluxo no n8n (para o relógio de 10 min) e desabilitar a Action (Actions › Vitrine do catálogo › Disable workflow). O site fica na última versão publicada. Para reverter um commit da vitrine: `git revert <sha>` e push.
 
 Dono do processo: designer. Manutenção técnica: `ti`.
